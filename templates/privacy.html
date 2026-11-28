@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>网站说明 — {{NAME}}</title>
+  <meta name="description" content="{{NAME}} 个人网站的内容、图片与外部资源说明。">
+  <meta name="robots" content="noindex,follow">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/post.css">
+  <link rel="stylesheet" href="../css/personal.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <nav class="post-nav" aria-label="返回导航"><a class="post-nav__logo" href="../">{{NAME}}</a><a class="post-nav__back" href="../">← 返回首页</a></nav>
+  <main class="post" id="main-content" tabindex="-1">
+    <div class="post__kicker">PERSONAL WEBSITE / FIELD NOTES</div>
+    <h1 class="post__title">网站说明</h1>
+    <p class="post__dek">{{NAME}} 个人网站的内容与资源说明。</p>
+    <hr class="post__rule">
+    <div class="post__body">
+      <h2>当前内容</h2>
+      <p>这是 {{NAME}} 的个人网站，公开展示个人记录、项目与生活片段。尚未公开的栏目会显示简短说明；联系方式以首页实际列出的渠道为准。</p>
+      <h2>图片与模板</h2>
+      <p>页面基于 xyf 的 MIT 开源模板，保留原模板署名和许可证。{{PORTRAIT_EXPLANATION}}</p>
+      <h2>浏览与外部资源</h2>
+      <p>当前网站没有联系表单、文章浏览量服务或分析追踪。页面字体从 Google Fonts 加载，动画库从 CDN 加载，浏览器会向相应服务请求这些资源。外部资源不可用时，仍可阅读正文；字体或动画可能与完整效果不同。</p>
+      <p>{{BUILD_EXPLANATION}}</p>
+      <h2>照片与创作</h2>
+      <p>照片栏目用于展示个人摄影与明确标记的 AI 演绎。本网站的公开页面不接收访客上传。照片整理在本人电脑上的工作台完成；风格提示词需在另行选择的图像工具中使用，工作台本身不会向模型服务发送图片。</p>
+      <p>照片按专题与精选状态整理，日期和地点只展示本人填写的内容。“我们的一百件事”是独立恋爱网站的入口；本站不会读取或同步其中的照片、故事和完成进度。未设置正式网址时，该入口显示筹备状态。</p>
+      <h2>公开范围</h2>
+      <p>这里展示简短个人介绍与本人选择公开的作品。完整求学经历、证书和证明材料不在公开网站中提供。公开页面及其图片仍可能被他人保存或转发。</p>
+      <h2>联系</h2>
+      <p>{{CONTACT_EXPLANATION}}</p>
+      <p><a href="../#contact">← 返回联系区</a></p>
+    </div>
+  </main>
+</body>
+</html>

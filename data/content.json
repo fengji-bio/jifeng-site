@@ -1,0 +1,267 @@
+{
+  "name": "Ji Feng",
+  "monogram": "JF",
+  "description": "我是 JF，00 后，山东大学微生物技术研究院研一学生。记录求学与生活，分享阅读、摄影和 AI 实践。",
+  "site": {
+    "url": "",
+    "shareImage": "assets/ji-feng-portrait.jpg",
+    "shareAlt": "Ji Feng 提供的个人形象图片"
+  },
+  "profile": {
+    "published": true,
+    "focus": "求学与生活",
+    "topic": "AI 实践与分享",
+    "format": "文字与影像",
+    "project": "Feng Lab OS",
+    "interests": [
+      "文献阅读",
+      "AI 实践",
+      "日常摄影"
+    ],
+    "experience": "00 后 · 研一",
+    "details": [
+      {
+        "label": "就读",
+        "value": "山东大学 · 研一"
+      },
+      {
+        "label": "院所",
+        "value": "微生物技术研究院"
+      },
+      {
+        "label": "实验室",
+        "value": "微生物改造技术全国重点实验室"
+      },
+      {
+        "label": "此刻",
+        "value": "阅读文献，学习与积累"
+      }
+    ]
+  },
+  "keywords": [
+    "求学与生活",
+    "文献阅读",
+    "AI 实践与摄影"
+  ],
+  "now": [
+    {
+      "published": true,
+      "label": "在学",
+      "title": "从文献阅读开始",
+      "detail": "当前还在学习与积累，先把读到的问题、方法和自己的理解整理下来。",
+      "target": "build"
+    },
+    {
+      "published": true,
+      "label": "在做",
+      "title": "AI 实践与小工具",
+      "detail": "尝试把 AI 用到学习与日常中，也在完善自己的 Feng Lab OS。",
+      "target": "build"
+    },
+    {
+      "published": true,
+      "label": "在记",
+      "title": "日常里的好看瞬间",
+      "detail": "喜欢拍照，也想留住文字与生活里的片段。",
+      "target": "shoot"
+    }
+  ],
+  "journey": [],
+  "terminal": {
+    "command": "$ ji-feng / projects",
+    "lines": [
+      "Feng Lab OS",
+      "  project  -> next action",
+      "  note     -> linked context",
+      "  journal  -> reflection",
+      "  publish  -> selected stories",
+      "",
+      "one small step, kept in view."
+    ]
+  },
+  "sections": {
+    "writing": "随笔、阅读笔记与 AI 分享",
+    "video": "毕业、远行、一起做的小事。把喜欢的瞬间，慢慢收成几本相册。",
+    "projects": "从阅读出发，慢慢动手实践。"
+  },
+  "lab": {
+    "intro": "目前以文献阅读为主。这里整理学习与实践的方向，也放下自己做的小工具。",
+    "directions": [
+      {
+        "title": "文献阅读",
+        "description": "从研究问题和关键方法读起，积累自己的理解与疑问。",
+        "status": "正在阅读"
+      },
+      {
+        "title": "AI 实践",
+        "description": "尝试学习工具与个人项目，记录实际用法和遇到的问题。",
+        "status": "动手尝试"
+      },
+      {
+        "title": "研究记录",
+        "description": "等正式开始实验，再记录操作流程、步骤和复盘。",
+        "status": "实验尚未开始"
+      }
+    ]
+  },
+  "hero": {
+    "kicker": "Ji Feng · 学习 / 生活 / AI",
+    "lines": [
+      "记录求学，也记录生活。",
+      "分享 AI，保持好奇。"
+    ]
+  },
+  "about": [
+    "我是 JF，一个 00 后，现在在山东大学读研一。",
+    "目前主要在读文献，积累问题与理解，也会尝试把 AI 用在学习和日常中。",
+    "平时喜欢拍照。这个网站用来留下求学路上的想法，也记录生活里喜欢的瞬间。"
+  ],
+  "portrait": {
+    "heroImage": "assets/ji-feng-spectral.webp",
+    "heroFallback": "assets/ji-feng-spectral.png",
+    "blueprintImage": "assets/ji-feng-portrait.jpg",
+    "isPlaceholder": false,
+    "kind": "cutout",
+    "alt": "基于 JF 本人照片制作的人像：手持折扇，人物与衣摆带有蓝色消散纹理。",
+    "note": "首页使用 XYF 原版的像素采样、冷墨与冰蓝配色、左侧聚合及鼠标扰动算法，绘制 JF 的粒子人像。采样素材基于本人照片经 AI 处理，完整原图可随时切换查看。",
+    "originalImage": "assets/ji-feng-portrait.jpg",
+    "originalAlt": "竹叶与蓝天下，JF 身着黑衣、手持折扇。"
+  },
+  "links": [
+    {
+      "platform": "github",
+      "label": "GitHub",
+      "url": "",
+      "handle": "[GitHub 账号待填写]"
+    },
+    {
+      "platform": "x",
+      "label": "X",
+      "url": "",
+      "handle": "[X 账号待填写]"
+    },
+    {
+      "platform": "bilibili",
+      "label": "B 站",
+      "url": "",
+      "handle": "[B 站账号待填写]"
+    },
+    {
+      "platform": "telegram",
+      "label": "Telegram",
+      "url": "",
+      "handle": "[Telegram 待填写]"
+    }
+  ],
+  "writing": {
+    "feature": {
+      "published": false,
+      "title": "",
+      "summary": "",
+      "tag": "",
+      "category": "Life",
+      "date": "",
+      "url": "",
+      "image": ""
+    },
+    "items": [
+      {
+        "published": false,
+        "title": "[从一个问题出发的笔记]",
+        "tag": "科研探索 · 待填写",
+        "category": "Research",
+        "url": ""
+      },
+      {
+        "published": false,
+        "title": "[一次动手实践的记录]",
+        "tag": "AI 与创造 · 待填写",
+        "category": "AI",
+        "url": ""
+      },
+      {
+        "published": false,
+        "title": "[一些日常里的观察]",
+        "tag": "生活与成长 · 待填写",
+        "category": "Life",
+        "url": ""
+      }
+    ]
+  },
+  "gallery": {
+    "collections": [
+      {"id": "graduation", "title": "本科毕业回忆", "description": "校园、合影，与毕业时想留下的瞬间。"},
+      {"id": "travel", "title": "旅行与风景", "description": "走过的地方，和沿途喜欢的风景。"},
+      {"id": "everyday", "title": "日常精选", "description": "把平常日子里喜欢的一帧，留在这里。"}
+    ],
+    "relationship": {"title": "我们的一百件事", "description": "把一起完成的小事，慢慢存成共同的回忆。", "url": ""}
+  },
+  "videos": [
+    {
+      "id": "bamboo-fan",
+      "collection": "everyday",
+      "featured": true,
+      "takenAt": "",
+      "location": "",
+      "alt": "竹叶与蓝天下，JF 身着黑衣，手持折扇。",
+      "published": true,
+      "title": "竹影与折扇",
+      "summary": "竹叶、天空与折扇。把喜欢的一帧，留在这里。",
+      "tag": "个人影像 / 完整画面",
+      "medium": "图片",
+      "url": "",
+      "image": "assets/ji-feng-portrait.jpg",
+      "kind": "original",
+      "sourceId": "",
+      "style": "",
+      "prompt": ""
+    }
+  ],
+  "projects": [
+    {
+      "published": true,
+      "name": "Feng Lab OS",
+      "description": "把项目、笔记与成长记录放进同一个个人工作区。",
+      "url": "https://feng-lab-os.jf1234565656.chatgpt.site/",
+      "status": "持续完善",
+      "image": "assets/feng-lab-os-preview.png",
+      "imageAlt": "Feng Lab OS 公开首页的界面截图",
+      "story": {
+        "question": "怎样把分散的想法、项目和日常成长，整理成可以持续推进的个人记录？",
+        "approach": "让项目关联任务与笔记，用成长记录回看过程，再明确选择希望公开的内容。",
+        "next": "继续完善个人网站与记录工作流之间的衔接。"
+      },
+      "sourceUrl": ""
+    },
+    {
+      "published": false,
+      "name": "[另一件想分享的作品]",
+      "description": "[项目或创作的一句话介绍]",
+      "url": "",
+      "status": "待填写",
+      "image": "",
+      "imageAlt": "",
+      "story": {
+        "question": "",
+        "approach": "",
+        "next": ""
+      },
+      "sourceUrl": ""
+    }
+  ],
+  "services": {
+    "published": false,
+    "title": "服务与合作",
+    "intro": "",
+    "items": []
+  },
+  "contact": {
+    "line": "文献里遇到的问题、AI 的实际用法，或是一张喜欢的照片，都欢迎来信聊聊。",
+    "email": "202632670@mail.sdu.edu.cn",
+    "socialUrl": "",
+    "socialLabel": "[社交主页待填写]",
+    "qrImage": "",
+    "qrLabel": "[二维码说明待填写]"
+  },
+  "achievements": []
+}

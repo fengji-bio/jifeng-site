@@ -1,0 +1,29 @@
+__pycache__/
+.preview/
+*.zip
+.studio-backups/
+.DS_Store
+Thumbs.db
+CON
+# 构建产物（CI 每次重新生成）
+/index.html
+/privacy/
+/assets/favicon.svg
+# 本地私有文档与工作台（不进公开仓库）
+/.impeccable/
+/studio.py
+/studio/
+/design-qa.md
+/PRODUCT.md
+/DESIGN.md
+/个人网站规划.md
+/改进计划.md
+/网站后续方向.md
+/首页创新计划.md
+/首页优化清单.md
+/服务与合作预留方案.md
+/影像专题与后续优化.md
+/融合方案.md
+/素材来源.md
+/启动JiFeng网站.cmd
+/照片工作台.cmd

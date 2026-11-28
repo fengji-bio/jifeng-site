@@ -1,0 +1,10 @@
+{
+  "name": "ji-feng-personal-site",
+  "private": true,
+  "scripts": {
+    "dev": "python preview.py",
+    "start": "python preview.py --open",
+    "build": "python build.py",
+    "package": "python package.py"
+  }
+}
