@@ -73,6 +73,9 @@ main:focus, main > section:focus { outline: none; }
 .video-controls button:hover { border-color: var(--accent); }
 .video-controls button:disabled { opacity: .5; cursor: default; }
 
+/* English pages already label the flow nodes in English. */
+html[lang="en"] .flow__en { display: none; }
+
 @media (max-width: 860px) {
   .nav__links a:nth-of-type(3), .nav__links a:nth-of-type(4) { display: inline-flex; }
   .nav__links a { min-height: 44px; align-items: center; }
