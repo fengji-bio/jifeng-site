@@ -9,8 +9,8 @@ import tempfile
 from datetime import date
 from urllib.parse import urljoin
 
-from content import (ROOT, IMAGE_MIME_TYPES, ContentError, asset_path, configured_images,
-                     image_url, load_content, load_strings, url_value)
+from content import (ROOT, IMAGE_MIME_TYPES, ContentError, asset_path, check_parity,
+                     configured_images, image_url, load_content, load_strings, url_value)
 from gallery import render_gallery
 
 PUBLIC_FILES = (
@@ -24,6 +24,7 @@ LOCALES = {
         "html_lang": "zh-CN", "privacy_href": "privacy/",
         "lang_href": "en/", "lang_hreflang": "en",
         "privacy_base": "../", "privacy_home": "../",
+        "privacy_lang_href": "../en/privacy/", "privacy_lang_hreflang": "en",
         "index": "index.html", "privacy": "privacy/index.html", "favicon": "assets/favicon.svg",
         "base": "",
     },
@@ -31,6 +32,7 @@ LOCALES = {
         "html_lang": "en", "privacy_href": "../privacy/",
         "lang_href": "../", "lang_hreflang": "zh-CN",
         "privacy_base": "../../", "privacy_home": "../",
+        "privacy_lang_href": "../../privacy/", "privacy_lang_hreflang": "zh-CN",
         "index": "en/index.html", "privacy": "en/privacy/index.html", "favicon": "", "base": "../",
     },
 }
@@ -215,7 +217,7 @@ def rebase(document, prefix):
         url = match.group(2)
         if not url or url.startswith(("#", "/", "?", "//", "http:", "https:", "mailto:", "tel:", "data:", "../")):
             return match.group(0)
-        return match.group(1) + prefix + url
+        return match.group(1) + prefix + url + '"'
 
     return RELATIVE_URL.sub(swap, document)
 
@@ -416,7 +418,9 @@ def render_locale(data, strings, lang):
     pages = {}
     document = compile_template("index.html", replacements)
     pages[locale["index"]] = rebase(document, locale.get("base", ""))
-    privacy_replacements = dict(replacements, BASE=locale["privacy_base"], HOME_HREF=locale["privacy_home"])
+    privacy_replacements = dict(replacements, BASE=locale["privacy_base"], HOME_HREF=locale["privacy_home"],
+                               PRIVACY_LANG_HREF=text(locale["privacy_lang_href"]),
+                               PRIVACY_LANG_HREFLANG=text(locale["privacy_lang_hreflang"]))
     pages[locale["privacy"]] = compile_template("privacy.html", privacy_replacements)
     if locale["favicon"]:
         pages[locale["favicon"]] = compile_template("favicon.svg", replacements)
@@ -426,9 +430,11 @@ def render_locale(data, strings, lang):
 def render():
     strings = load_strings()
     data = load_content()
+    english = load_content("en")
+    check_parity(data, english)
     pages = {}
     pages.update(render_locale(data, strings, "zh"))
-    pages.update(render_locale(load_content("en"), strings, "en"))
+    pages.update(render_locale(english, strings, "en"))
     # All content and every template are validated before overwriting any page.
     for destination, document in pages.items():
         write_atomic(ROOT / destination, document)

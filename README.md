@@ -2,19 +2,33 @@
 
 一个仅依赖 Python 标准库的静态站点生成器：`data/content.json` 存内容，
 `templates/` 存模板，`build.py` 渲染页面，`package.py` 打包部署产物。
+站点中英双语：中文在根目录，英文在 `en/`。
 
 ## 用法
 
 ```bash
-python build.py                          # 渲染 index.html 与 privacy/（写入站点根目录）
+python build.py                          # 渲染中文 index.html、privacy/ 与英文 en/、en/privacy/
 python package.py                        # 生成 ji-feng-public.zip / ji-feng-template.zip（上级目录）
 python preview.py                        # 本地预览服务器
 python -m unittest discover -s tests     # 运行发布约束测试
 ```
 
+构建会先渲染中英两套页面，全部成功才写盘；任何一处内容校验失败都不会覆盖线上产物。
+
+## 双语结构
+
+- `data/content.json` —— 中文内容；`data/content.en.json` —— 英文内容，两者结构必须一一对应
+  （字段、列表条数都相同），否则构建会报错并指出差异位置。
+- `data/strings.json` —— 界面文案，分 `zh` / `en` 两套，各有 `ui`（导航、按钮）、`build`（各区块标题与空状态）、
+  `gallery`（相册）、`js`（前端脚本提示）、`meta`（SEO/分享）、`privacy`（隐私页）六个小节。
+- 英文页写在 `en/` 子目录，构建时会把 `css/…`、`js/…`、`assets/…` 统一重定基为 `../` 前缀；
+  中文页不受影响。两条语言互跳链接在导航右上角，隐私页导航栏也有各自的语言切换。
+- 只改中文会让 `content.en.json` 结构对不上而构建失败——这是有意的，避免英文版悄悄缺段落。
+
 ## 目录
 
-- `data/content.json` —— 全部站点内容（文章、照片、导航、联系信息）
+- `data/content.json` `data/content.en.json` —— 中英站点内容（文章、照片、导航、联系信息）
+- `data/strings.json` —— 中英界面文案
 - `templates/` —— 页面模板与 favicon 源文件
 - `css/` `js/` —— 手写样式与脚本（构建时原样进入产物）
 - `assets/` —— 图片素材

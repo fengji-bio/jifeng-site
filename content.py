@@ -216,6 +216,28 @@ def load_strings():
     return strings
 
 
+def check_parity(reference, translated, path="content"):
+    """英文版必须与中文版同构：译文漏字段会让整段内容悄悄消失，宁可构建失败。"""
+    if isinstance(reference, dict):
+        if not isinstance(translated, dict):
+            raise ContentError(f"{path}：英文版应为对象 {{…}}，请与 data/content.json 保持一致。")
+        missing = [key for key in reference if key not in translated]
+        extra = [key for key in translated if key not in reference]
+        if missing:
+            raise ContentError(f"{path}：英文版缺少字段 {'、'.join(missing)}，请与 data/content.json 保持一致。")
+        if extra:
+            raise ContentError(f"{path}：英文版多出字段 {'、'.join(extra)}，请与 data/content.json 保持一致。")
+        for key in reference:
+            check_parity(reference[key], translated[key], f"{path}.{key}")
+    elif isinstance(reference, list):
+        if not isinstance(translated, list):
+            raise ContentError(f"{path}：英文版应为列表 […] ，请与 data/content.json 保持一致。")
+        if len(reference) != len(translated):
+            raise ContentError(f"{path}：中文版有 {len(reference)} 条，英文版有 {len(translated)} 条，请保持一致。")
+        for index, value in enumerate(reference):
+            check_parity(value, translated[index], f"{path}[{index}]")
+
+
 def load_content(lang="zh"):
     filename = "content.en.json" if lang == "en" else "content.json"
     try:

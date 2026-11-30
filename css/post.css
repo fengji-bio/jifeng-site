@@ -13,6 +13,13 @@
   color:var(--muted);text-decoration:none;text-transform:uppercase;
 }
 .post-nav__back:hover{color:var(--accent);}
+.post-nav__links{display:flex;align-items:center;gap:18px;}
+.post-nav__lang{
+  font-family:var(--sans-cjk);font-size:13px;letter-spacing:.12em;
+  color:var(--accent-text);text-decoration:none;text-transform:uppercase;
+  display:inline-flex;align-items:center;min-height:44px;
+}
+.post-nav__lang:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px;}
 
 /* ───── 浏览器风格路径标签（方法一 / 方法二） ───── */
 .path-tabs{

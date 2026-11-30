@@ -61,6 +61,28 @@ class PublicationTests(unittest.TestCase):
         self.assertIn("writing--empty", pages["index.html"])
         self.assertIn("data-photo-empty>", pages["index.html"])
 
+    def test_english_pages_are_translated_and_rebased(self):
+        pages = rendered(self.data)
+        self.assertIn("en/index.html", pages)
+        self.assertIn("en/privacy/index.html", pages)
+        english = pages["en/index.html"]
+        self.assertIn('<html lang="en">', english)
+        self.assertIn('href="../assets/favicon.svg"', english)
+        self.assertIn('src="../js/main.js"', english)
+        self.assertNotIn("{{", english + pages["en/privacy/index.html"])
+        self.assertIn('lang="zh-CN"', english)
+
+    def test_privacy_pages_link_to_each_other_language(self):
+        pages = rendered(self.data)
+        self.assertIn('href="../en/privacy/"', pages["privacy/index.html"])
+        self.assertIn('href="../../privacy/"', pages["en/privacy/index.html"])
+
+    def test_english_content_must_match_the_chinese_structure(self):
+        with self.assertRaisesRegex(content.ContentError, "英文版有 1 条"):
+            content.check_parity({"now": [{"title": "a"}, {"title": "b"}]}, {"now": [{"title": "a"}]})
+        with self.assertRaisesRegex(content.ContentError, "缺少字段"):
+            content.check_parity({"now": [{"title": "a", "label": "b"}]}, {"now": [{"title": "a"}]})
+
     def test_published_article_and_photo_have_real_content(self):
         feature = self.data["writing"]["feature"]
         feature.update(published=True, title="A public note", url="https://example.com/note", summary="A readable record", tag="Learning", date="2026-10-18")
