@@ -154,7 +154,7 @@
     "isPlaceholder": false,
     "kind": "cutout",
     "alt": "A portrait made from a photo of JF: holding a folding fan, with blue dissolving textures across the figure and clothing.",
-    "note": "The home page uses the original XYF particle algorithm — pixel sampling, cold ink with ice-blue accents, left-side assembly and mouse disturbance — to draw a particle portrait of JF. The sampling image is based on a photo of mine processed with AI; the full original can be switched on at any time.",
+    "note": "The particle portrait on the home page is drawn by pixel sampling in a disturbance field: cold ink ground, ice-blue accents, the figure gathering from the left and scattering near the cursor. The sampling image is based on a photo of mine processed with AI; the full original can be switched on at any time.",
     "originalImage": "assets/ji-feng-portrait.jpg",
     "originalAlt": "JF in dark clothing holding a folding fan, under bamboo leaves and a blue sky."
   },
