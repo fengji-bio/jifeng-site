@@ -1,0 +1,396 @@
+{
+  "name": "Ji Feng",
+  "monogram": "JF",
+  "description": "I'm JF, a first-year master's student at the Institute of Microbial Technology, Shandong University. Notes on study and life, literature reading, lab practice, and AI.",
+  "site": {
+    "url": "https://fengji-bio.github.io/jifeng-site/",
+    "shareImage": "assets/ji-feng-portrait.jpg",
+    "shareAlt": "Share preview: JF portrait with blue dissolving textures"
+  },
+  "profile": {
+    "published": true,
+    "focus": "Study & life",
+    "topic": "Microbial fermentation & AI practice",
+    "format": "Words & images",
+    "project": "Feng Lab OS",
+    "interests": [
+      "Literature reading",
+      "Fermentation experiments",
+      "AI practice"
+    ],
+    "experience": "Gen Z · MSc year 1",
+    "details": [
+      {
+        "label": "Study",
+        "value": "Shandong University · MSc year 1"
+      },
+      {
+        "label": "Institute",
+        "value": "Institute of Microbial Technology"
+      },
+      {
+        "label": "Laboratory",
+        "value": "State Key Laboratory of Microbial Technology"
+      },
+      {
+        "label": "BSc",
+        "value": "Shandong University of Technology · Food Science"
+      },
+      {
+        "label": "Now",
+        "value": "Reading literature, preparing experiments"
+      }
+    ]
+  },
+  "keywords": [
+    "Study & life",
+    "Literature reading",
+    "Microbial fermentation",
+    "AI practice & photography"
+  ],
+  "now": [
+    {
+      "published": true,
+      "label": "Learning",
+      "title": "Finding questions in the literature",
+      "detail": "Working through the key papers in my field, writing down methods, observations and open questions.",
+      "target": "build"
+    },
+    {
+      "published": true,
+      "label": "Building",
+      "title": "Recording tools & AI practice",
+      "detail": "Improving Feng Lab OS, and using AI for reading, writing and everyday organisation.",
+      "target": "build"
+    },
+    {
+      "published": true,
+      "label": "Keeping",
+      "title": "Small good moments",
+      "detail": "I like taking photos, and keeping words and fragments of daily life.",
+      "target": "shoot"
+    }
+  ],
+  "journey": [
+    {
+      "published": true,
+      "when": "2022.09",
+      "title": "Undergraduate · starting from food science",
+      "detail": "Joined the School of Agricultural Engineering and Food Science at Shandong University of Technology to study Food Science and Engineering, and began working with fermentation, analysis and product development."
+    },
+    {
+      "published": true,
+      "when": "2024 — 2025",
+      "title": "Two products, built by hand",
+      "detail": "Second lead on low-salt fermented tofu, tracking flavour and texture with GC-MS and texture analysis; the product was adopted by the campus restaurant. Also led the development of a plant-based probiotic yogurt, which won a second prize and an enterprise scholarship."
+    },
+    {
+      "published": true,
+      "when": "2025 — 2026",
+      "title": "Final-year project · bacteria and microalgae",
+      "detail": "My undergraduate thesis looked at co-culturing engineered E. coli with oil-producing microalgae. It was selected as an outstanding undergraduate thesis and shown at the university's research showcase."
+    },
+    {
+      "published": true,
+      "when": "2026.09",
+      "title": "Starting my master's at Shandong University",
+      "detail": "Admitted by recommendation to the Institute of Microbial Technology (State Key Laboratory of Microbial Technology), Shandong University (Qingdao), studying Biology and Medicine, working towards microbial cell factories and amino-acid fermentation."
+    }
+  ],
+  "terminal": {
+    "command": "$ ji-feng / projects",
+    "lines": [
+      "Feng Lab OS",
+      "  project  -> next action",
+      "  note     -> linked context",
+      "  journal  -> reflection",
+      "  publish  -> selected stories",
+      "",
+      "one small step, kept in view."
+    ]
+  },
+  "sections": {
+    "writing": "Essays, literature notes and AI practice",
+    "video": "Graduation, travels, small things made together. Favourite moments, slowly gathered into albums.",
+    "projects": "Starting from reading and experiments, one step at a time."
+  },
+  "lab": {
+    "intro": "Right now my time goes into reading literature and preparing experiments in microbial fermentation. This is where I keep the directions I am working on, the tools I build and the projects I have finished.",
+    "directions": [
+      {
+        "title": "Microbial cell factories",
+        "description": "Reading my way into the metabolic routes, strain engineering and process conditions behind amino-acid fermentation.",
+        "status": "Reading"
+      },
+      {
+        "title": "Fermentation & quality analysis",
+        "description": "Undergraduate work on fermented tofu and plant-based yogurt gave me hands-on experience with fermentation control, GC-MS, HPLC and texture analysis.",
+        "status": "Hands-on background"
+      },
+      {
+        "title": "AI & recording tools",
+        "description": "Using AI for literature, writing and everyday organisation; the tools and habits iterate inside Feng Lab OS.",
+        "status": "Experimenting"
+      }
+    ]
+  },
+  "hero": {
+    "kicker": "Ji Feng · Study / Lab / Life",
+    "lines": [
+      "Notes on study, and on life.",
+      "Sharing AI, staying curious."
+    ]
+  },
+  "about": [
+    "I'm JF, born in the 2000s, now a first-year master's student at the Institute of Microbial Technology, Shandong University (Qingdao), studying Biology and Medicine.",
+    "For my bachelor's degree I studied Food Science and Engineering at Shandong University of Technology. I worked on the fermentation and quality analysis of low-salt fermented tofu, and led the development of a plant-based probiotic yogurt, moving back and forth between the lab and the production line.",
+    "My current direction is microbial cell factories and amino-acid fermentation. Most of my time goes into reading, understanding metabolic routes and preparing experiments. Until the data arrive, I would rather write down clearly what I have read.",
+    "I like taking photos, and I like turning life and thoughts into something I can look back on. This site keeps the records of that journey, and the moments I liked along the way."
+  ],
+  "portrait": {
+    "heroImage": "assets/ji-feng-spectral.webp",
+    "heroFallback": "assets/ji-feng-spectral.png",
+    "blueprintImage": "assets/ji-feng-portrait.jpg",
+    "isPlaceholder": false,
+    "kind": "cutout",
+    "alt": "A portrait made from a photo of JF: holding a folding fan, with blue dissolving textures across the figure and clothing.",
+    "note": "The home page uses the original XYF particle algorithm — pixel sampling, cold ink with ice-blue accents, left-side assembly and mouse disturbance — to draw a particle portrait of JF. The sampling image is based on a photo of mine processed with AI; the full original can be switched on at any time.",
+    "originalImage": "assets/ji-feng-portrait.jpg",
+    "originalAlt": "JF in dark clothing holding a folding fan, under bamboo leaves and a blue sky."
+  },
+  "links": [
+    {
+      "platform": "github",
+      "label": "GitHub",
+      "url": "https://github.com/fengji-bio",
+      "handle": "fengji-bio"
+    },
+    {
+      "platform": "x",
+      "label": "X",
+      "url": "",
+      "handle": ""
+    },
+    {
+      "platform": "bilibili",
+      "label": "Bilibili",
+      "url": "",
+      "handle": ""
+    },
+    {
+      "platform": "telegram",
+      "label": "Telegram",
+      "url": "",
+      "handle": ""
+    }
+  ],
+  "writing": {
+    "feature": {
+      "published": false,
+      "title": "",
+      "summary": "",
+      "tag": "",
+      "category": "Life",
+      "date": "",
+      "url": "",
+      "image": ""
+    },
+    "items": [
+      {
+        "published": false,
+        "title": "[A note starting from a question]",
+        "tag": "Research · draft",
+        "category": "Research",
+        "url": ""
+      },
+      {
+        "published": false,
+        "title": "[A record of something made]",
+        "tag": "AI & making · draft",
+        "category": "AI",
+        "url": ""
+      },
+      {
+        "published": false,
+        "title": "[Observations from ordinary days]",
+        "tag": "Life & growth · draft",
+        "category": "Life",
+        "url": ""
+      }
+    ]
+  },
+  "gallery": {
+    "collections": [
+      {
+        "id": "graduation",
+        "title": "Undergraduate memories",
+        "description": "Campus, group photos, and the moments worth keeping from graduation."
+      },
+      {
+        "id": "travel",
+        "title": "Travel & landscapes",
+        "description": "Places I have been, and the views I liked along the way."
+      },
+      {
+        "id": "everyday",
+        "title": "Everyday selection",
+        "description": "One frame from an ordinary day, kept here."
+      }
+    ],
+    "relationship": {
+      "title": "A Hundred Things",
+      "description": "Small things done together, slowly stored as shared memories.",
+      "url": ""
+    }
+  },
+  "videos": [
+    {
+      "id": "bamboo-fan",
+      "collection": "everyday",
+      "featured": true,
+      "takenAt": "",
+      "location": "",
+      "alt": "JF in dark clothing holding a folding fan, under bamboo leaves and a blue sky.",
+      "published": true,
+      "title": "Bamboo shade and a folding fan",
+      "summary": "Bamboo leaves, sky and a folding fan. One frame I liked, kept here.",
+      "tag": "Personal image / full frame",
+      "medium": "Photo",
+      "url": "",
+      "image": "assets/ji-feng-portrait.jpg",
+      "kind": "original",
+      "sourceId": "",
+      "style": "",
+      "prompt": ""
+    }
+  ],
+  "projects": [
+    {
+      "published": true,
+      "name": "Feng Lab OS",
+      "description": "Projects, notes and growth records in one personal workspace.",
+      "url": "https://feng-lab-os.jf1234565656.chatgpt.site/",
+      "status": "In progress",
+      "image": "assets/feng-lab-os-preview.png",
+      "imageAlt": "Screenshot of the Feng Lab OS public page",
+      "story": {
+        "question": "How do scattered ideas, projects and everyday growth become a personal record that can keep moving forward?",
+        "approach": "Let projects link tasks and notes, look back through growth records, and choose explicitly what should be public.",
+        "next": "Keep improving how the personal site connects with the recording workflow."
+      },
+      "sourceUrl": ""
+    },
+    {
+      "published": true,
+      "name": "Low-salt fermented tofu · fermentation & quality",
+      "description": "A fermented food made with a team: from process to flavour.",
+      "url": "",
+      "status": "Finished · product adopted",
+      "image": "",
+      "imageAlt": "",
+      "story": {
+        "question": "Under low-salt conditions, can fermentation still complete — and where do flavour and texture change?",
+        "approach": "Worked on process and formulation, analysed volatile flavour compounds with GC-MS, recorded texture changes with a texture analyser, and iterated through repeated tasting.",
+        "next": "Carry the fermentation control and analysis methods into my current direction."
+      },
+      "sourceUrl": ""
+    },
+    {
+      "published": true,
+      "name": "Co-culture of engineered E. coli and oil-producing microalgae",
+      "description": "Undergraduate thesis: what happens when bacteria and microalgae share one system.",
+      "url": "",
+      "status": "BSc thesis · outstanding thesis",
+      "image": "",
+      "imageAlt": "",
+      "story": {
+        "question": "When engineered bacteria and oil-producing microalgae are co-cultured, do their growth and metabolism affect each other?",
+        "approach": "Built the co-culture system, compared growth, substrate consumption and product changes against single cultures, and recorded conditions and observations.",
+        "next": "Bring the observational experience from co-culture into experiment design during my master's."
+      },
+      "sourceUrl": ""
+    }
+  ],
+  "services": {
+    "published": false,
+    "title": "Services",
+    "intro": "",
+    "items": []
+  },
+  "contact": {
+    "line": "Questions from the literature, practical uses of AI, or a photo you like — you are welcome to write.",
+    "email": "202632670@mail.sdu.edu.cn",
+    "socialUrl": "",
+    "socialLabel": "",
+    "qrImage": "",
+    "qrLabel": ""
+  },
+  "achievements": [
+    {
+      "published": true,
+      "title": "Academic competitions · 3 national awards",
+      "when": "2024 — 2026",
+      "issuer": "National academic competitions",
+      "summary": "Three national-level awards, including a second prize at the International Intelligent Agricultural Equipment Innovation Competition.",
+      "category": "Competition",
+      "image": "",
+      "imageAlt": "",
+      "redacted": false
+    },
+    {
+      "published": true,
+      "title": "Academic competitions · 13 provincial awards",
+      "when": "2023 — 2026",
+      "issuer": "Provincial academic competitions",
+      "summary": "Thirteen provincial awards across food, biology and engineering competitions.",
+      "category": "Competition",
+      "image": "",
+      "imageAlt": "",
+      "redacted": false
+    },
+    {
+      "published": true,
+      "title": "Jinye Cup · second prize",
+      "when": "2025",
+      "issuer": "Jinye Cup plant-based yogurt competition",
+      "summary": "Led the development and defence of a plant-based probiotic yogurt, winning a second prize and an enterprise scholarship.",
+      "category": "Competition",
+      "image": "",
+      "imageAlt": "",
+      "redacted": false
+    },
+    {
+      "published": true,
+      "title": "Outstanding undergraduate thesis",
+      "when": "2026",
+      "issuer": "Shandong University of Technology",
+      "summary": "The thesis on co-culturing engineered E. coli with oil-producing microalgae was named an outstanding undergraduate thesis and shown at the university showcase.",
+      "category": "Academics",
+      "image": "",
+      "imageAlt": "",
+      "redacted": false
+    },
+    {
+      "published": true,
+      "title": "First-class scholarship ×4 · outstanding graduate",
+      "when": "2022 — 2026",
+      "issuer": "Shandong University of Technology",
+      "summary": "First-class university scholarships in each of four years, and named an outstanding graduate.",
+      "category": "Academics",
+      "image": "",
+      "imageAlt": "",
+      "redacted": false
+    },
+    {
+      "published": true,
+      "title": "Student leadership & recognition",
+      "when": "2022 — 2026",
+      "issuer": "Shandong University of Technology",
+      "summary": "Class monitor and counsellor assistant; recognised four times as an outstanding student leader, three times as an outstanding League member and twice for science and technology innovation; honoured by the county committee for an internship under the Bluebird programme.",
+      "category": "Practice",
+      "image": "",
+      "imageAlt": "",
+      "redacted": false
+    }
+  ]
+}

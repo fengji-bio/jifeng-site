@@ -1,4 +1,6 @@
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const copy = (window.__JF_I18N || {}).js || {};
+const fill = (template, values) => String(template || "").replace(/\{(\w+)\}/g, (match, key) => (values && key in values ? values[key] : match));
 
 document.addEventListener("DOMContentLoaded", () => {
   document.body.classList.add("is-ready");
@@ -42,8 +44,12 @@ function initNoteFilters() {
     grid.dataset.featureHidden = String(!feature || feature.hidden);
     grid.dataset.listHidden = String(!list || list.hidden);
     empty.hidden = visible.length > 0;
-    const label = buttons.find((button) => button.dataset.noteFilter === topic)?.textContent.trim() || "全部";
-    status.textContent = query ? "找到 " + readable.length + " 篇相关记录" : topic === "all" ? originalStatus : label + " · " + readable.length + " 篇可阅读";
+    const label = buttons.find((button) => button.dataset.noteFilter === topic)?.textContent.trim() || copy.note_all || "";
+    status.textContent = query
+      ? fill(copy.search_found, { n: readable.length })
+      : topic === "all"
+        ? originalStatus
+        : fill(copy.note_readable, { label, n: readable.length });
     window.ScrollTrigger?.refresh();
   };
   filters.hidden = cards.length < 2 || buttons.filter((button) => !button.hidden).length < 3;
@@ -153,7 +159,7 @@ function initVideoMarquee() {
   };
   const updateControls = () => {
     toggle.disabled = motionPreference.matches;
-    toggle.textContent = motionPreference.matches ? "已减少动态效果" : manual ? "开启自动滚动" : "暂停自动滚动";
+    toggle.textContent = motionPreference.matches ? copy.motion_reduced : manual ? copy.motion_play : copy.motion_pause;
     previous.disabled = manual && root.scrollLeft <= 1;
     next.disabled = manual && root.scrollLeft >= root.scrollWidth - root.clientWidth - 1;
   };

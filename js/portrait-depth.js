@@ -2,6 +2,8 @@
 (() => {
   const figure = document.querySelector('.portrait[data-kind="cutout"]');
   if (!figure) return;
+  const copy = (window.__JF_I18N || {}).js || {};
+  const fill = (template, values) => String(template || '').replace(/\{(\w+)\}/g, (match, key) => (values && key in values ? values[key] : match));
   const image = figure.querySelector('.portrait__img');
   const original = figure.querySelector('.portrait__original');
   const views = figure.querySelector('[data-portrait-views]');
@@ -26,9 +28,9 @@
     const active = figure.dataset.view === 'cutout';
     engine?.setState({ active, paused });
     toggle.hidden = !engine || reduced.matches || !active;
-    toggle.textContent = paused ? '开启动效' : '暂停动效';
+    toggle.textContent = paused ? copy.portrait_on : copy.portrait_off;
     toggle.setAttribute('aria-pressed', String(paused));
-    toggle.setAttribute('aria-label', paused ? '开启人像粒子动效' : '暂停人像粒子动效');
+    toggle.setAttribute('aria-label', paused ? copy.portrait_on_aria : copy.portrait_off_aria);
   }
 
   function showFeedback(text = '', canRetry = false) {
@@ -42,8 +44,8 @@
     viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.portraitView === view)));
     image.setAttribute('aria-hidden', String(view !== 'cutout'));
     original?.setAttribute('aria-hidden', String(view !== 'photo'));
-    if (status) status.textContent = view === 'photo' ? '当前展示完整照片。' : engine ? '当前展示粒子人像。' : '当前展示静态人像。';
-    showFeedback(view === 'cutout' && !engine ? '粒子效果暂时不可用，先展示静态人像。' : '');
+    if (status) status.textContent = view === 'photo' ? copy.status_photo : engine ? copy.status_cutout : copy.status_static;
+    showFeedback(view === 'cutout' && !engine ? copy.cutout_unavailable : '');
     sync();
   }
 
@@ -60,18 +62,18 @@
       setView('cutout');
       return;
     }
-    showFeedback('人像加载中，先展示完整照片。');
+    showFeedback(copy.loading_photo);
     if (loadState === 'loading') return;
     loadState = 'loading';
     cutoutButton?.setAttribute('aria-busy', 'true');
-    if (cutoutButton) cutoutButton.textContent = '加载中…';
+    if (cutoutButton) cutoutButton.textContent = copy.loading;
 
     const cleanup = () => {
       clearTimeout(timeout);
       image.removeEventListener('load', loaded);
       image.removeEventListener('error', failed);
       cutoutButton?.removeAttribute('aria-busy');
-      if (cutoutButton) cutoutButton.textContent = '粒子人像';
+      if (cutoutButton) cutoutButton.textContent = copy.cutout_label;
     };
     const loaded = () => {
       if (!image.naturalWidth) { failed(); return; }
@@ -86,7 +88,7 @@
       loadState = 'error';
       sources.forEach(source => source.removeAttribute('srcset'));
       image.removeAttribute('src');
-      if (wantedView === 'cutout') showFeedback('人像暂时未能加载，可以查看完整照片或重试。', true);
+      if (wantedView === 'cutout') showFeedback(copy.cutout_failed, true);
     };
     const timeout = setTimeout(failed, 20000);
     image.addEventListener('load', loaded);

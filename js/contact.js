@@ -5,6 +5,7 @@
   const button = contact?.querySelector('[data-copy-email]');
   const feedback = contact?.querySelector('[data-email-feedback]');
   if (!address || !button || !feedback) return;
+  const copy = (window.__JF_I18N || {}).js || {};
   let busy = false;
 
   function selectAddress() {
@@ -15,9 +16,9 @@
       range.selectNodeContents(address);
       selection.removeAllRanges();
       selection.addRange(range);
-      feedback.textContent = '自动复制不可用，已选中邮箱，请手动复制。';
+      feedback.textContent = copy.copy_fallback_selected;
     } catch (_) {
-      feedback.textContent = '自动复制不可用，请长按或选中邮箱手动复制。';
+      feedback.textContent = copy.copy_fallback_manual;
     }
   }
 
@@ -26,11 +27,11 @@
     if (busy) return;
     busy = true;
     button.setAttribute('aria-busy', 'true');
-    feedback.textContent = '正在复制邮箱…';
+    feedback.textContent = copy.copying;
     try {
       if (!navigator.clipboard?.writeText) { selectAddress(); return; }
       await navigator.clipboard.writeText(address.textContent.trim());
-      feedback.textContent = '邮箱已复制，可以粘贴到你的邮件应用。';
+      feedback.textContent = copy.copied;
     } catch (_) {
       selectAddress();
     } finally {

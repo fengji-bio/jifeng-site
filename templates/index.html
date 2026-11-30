@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="{{HTML_LANG}}">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,6 +7,7 @@
 <meta name="description" content="{{DESCRIPTION}}" />
 {{SOCIAL_METADATA}}
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+{{HREFLANG}}
 <link rel="preload" as="image" href="{{HERO_ORIGINAL}}" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,7 +23,7 @@
 <link rel="stylesheet" href="css/gallery.css" />
 </head>
 <body>
-<a class="skip-link" href="#main-content">跳到正文</a>
+<a class="skip-link" href="#main-content">{{S_SKIP}}</a>
 
 <!-- ───── SVG defs:纸纹 + 双色调滤镜 ───── -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -57,13 +58,14 @@
 <!-- ───── 顶部导航 ───── -->
 <header class="nav" id="nav">
   <a href="#hero" class="nav__brand">{{NAME}}</a>
-  <nav class="nav__links" aria-label="主导航">
+  <nav class="nav__links" aria-label="{{S_NAV_ARIA}}">
     <a href="#about">ABOUT</a><span class="sep">·</span>
     <a href="#writing">WRITING</a><span class="sep">·</span>
     <a href="#shoot">PHOTOS</a><span class="sep">·</span>
     <a href="#build">LAB</a><span class="sep">·</span>
     {{NAV_SERVICES}}
     <a href="#contact">CONTACT</a>
+    {{LANG_SWITCH}}
     {{NAV_GITHUB_OPEN}}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.92.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18.92-.26 1.9-.38 2.88-.39.98 0 1.96.13 2.88.39 2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.38-5.25 5.67.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
     {{NAV_GITHUB_CLOSE}}
@@ -79,7 +81,7 @@
 <main id="main-content" tabindex="-1">
 
   <!-- ═══════════ HERO ═══════════ -->
-  <section class="hero hero--{{PORTRAIT_KIND}}" id="hero" tabindex="-1" aria-label="首页">
+  <section class="hero hero--{{PORTRAIT_KIND}}" id="hero" tabindex="-1" aria-label="{{S_HERO_ARIA}}">
     <div class="hero__left">
       <h1 class="hero__wordmark" aria-label="{{NAME}}" data-reveal>{{MONOGRAM}}</h1>
       <div class="hero__lower">
@@ -89,7 +91,7 @@
         </p>
         <div class="hero__cta" data-reveal>
           {{HERO_SECONDARY}}
-          <a href="#contact" class="btn btn--ghost">联系我 <span class="arr">→</span></a>
+          <a href="#contact" class="btn btn--ghost">{{S_CONTACT_CTA}} <span class="arr">→</span></a>
         </div>
         <a class="hero__focus" href="{{NOW_HREF}}" data-reveal><span>{{NOW_LABEL}}</span><span>{{NOW_FOCUS}}</span><span aria-hidden="true">↗</span></a>
       </div>
@@ -103,17 +105,17 @@
         <span class="portrait__cross portrait__cross--tl"></span>
         <span class="portrait__cross portrait__cross--br"></span>
         <figcaption class="portrait__caption">
-          <div class="portrait__views" role="group" aria-label="选择首页图片视图" data-portrait-views hidden>
-            <button type="button" data-portrait-view="cutout" aria-pressed="false" aria-controls="hero-portrait-scene">粒子人像</button>
-            <button type="button" data-portrait-view="photo" aria-pressed="true" aria-controls="hero-portrait-scene">完整照片</button>
+          <div class="portrait__views" role="group" aria-label="{{S_PORTRAIT_VIEWS_ARIA}}" data-portrait-views hidden>
+            <button type="button" data-portrait-view="cutout" aria-pressed="false" aria-controls="hero-portrait-scene">{{S_PORTRAIT_CUTOUT}}</button>
+            <button type="button" data-portrait-view="photo" aria-pressed="true" aria-controls="hero-portrait-scene">{{S_PORTRAIT_PHOTO}}</button>
           </div>
-          <button type="button" class="portrait__motion" data-portrait-motion aria-label="暂停人物动效" aria-pressed="false" hidden>暂停动效</button>
-          <a class="portrait__full" href="{{HERO_ORIGINAL}}" target="_blank" rel="noopener">查看原图 <span aria-hidden="true">↗</span><span class="sr-only">（新窗口）</span></a>
+          <button type="button" class="portrait__motion" data-portrait-motion aria-label="{{S_PORTRAIT_PAUSE_ARIA}}" aria-pressed="false" hidden>{{S_PORTRAIT_PAUSE}}</button>
+          <a class="portrait__full" href="{{HERO_ORIGINAL}}" target="_blank" rel="noopener">{{S_PORTRAIT_ORIGINAL}} <span aria-hidden="true">↗</span><span class="sr-only">{{S_NEW_WINDOW}}</span></a>
           <div class="portrait__feedback" data-portrait-feedback hidden>
             <p data-portrait-message role="status" aria-live="polite" aria-atomic="true"></p>
-            <button type="button" data-portrait-retry hidden>重新加载</button>
+            <button type="button" data-portrait-retry hidden>{{S_RETRY}}</button>
           </div>
-          <span class="sr-only" data-portrait-status role="status">当前展示完整照片。</span>
+          <span class="sr-only" data-portrait-status role="status">{{S_STATUS_PHOTO}}</span>
         </figcaption>
       </figure>
     </div>
@@ -123,7 +125,7 @@
   <section class="about" id="about" tabindex="-1" aria-labelledby="about-title">
     <!-- ── 左栏:标题 + 简介 + 蓝图档案 ── -->
     <div class="about__left">
-      <h2 class="about__title" id="about-title" data-reveal>About me</h2>
+      <h2 class="about__title" id="about-title" data-reveal>{{S_ABOUT_TITLE}}</h2>
       <div class="about__bio" data-reveal>{{ABOUT}}</div>
 
       <dl class="about-facts" data-reveal>{{PROFILE_FACTS}}</dl>
@@ -133,24 +135,24 @@
     <div class="about__right">
       <!-- 写 · 拍 · 创 三连圆 -->
       <div class="flow" data-reveal>
-        <a class="flow__node" href="#writing" aria-label="读我的文字与记录">
-          <span class="flow__zh">写</span>
+        <a class="flow__node" href="#writing" aria-label="{{S_FLOW_WRITE_ARIA}}">
+          <span class="flow__zh">{{S_FLOW_WRITE}}</span>
           <span class="flow__en">WRITE</span>
         </a>
         <span class="flow__link"></span>
-        <a class="flow__node" href="#build" aria-label="看看我的研究与实践">
-          <span class="flow__zh">做</span>
+        <a class="flow__node" href="#build" aria-label="{{S_FLOW_MAKE_ARIA}}">
+          <span class="flow__zh">{{S_FLOW_MAKE}}</span>
           <span class="flow__en">MAKE</span>
         </a>
         <span class="flow__link"></span>
-        <a class="flow__node" href="#shoot" aria-label="看看我的照片">
-          <span class="flow__zh">拍</span>
+        <a class="flow__node" href="#shoot" aria-label="{{S_FLOW_CAPTURE_ARIA}}">
+          <span class="flow__zh">{{S_FLOW_CAPTURE}}</span>
           <span class="flow__en">CAPTURE</span>
         </a>
       </div>
 
       <div class="personal-now" data-reveal>
-        <h3 class="personal-heading">此刻在做什么 <span>Now</span></h3>
+        <h3 class="personal-heading">{{S_NOW_HEADING}} <span>Now</span></h3>
         <ul class="now__list">{{NOW_ROWS}}</ul>
       </div>
 
@@ -163,20 +165,20 @@
       <h2 class="writing__title" id="writing-title" data-reveal>Writing</h2>
       <div class="writing__cats" data-reveal>
         <p class="writing__cat-title">{{WRITING_LEAD}}</p>
-        <label class="notes-search" {{SEARCH_VISIBILITY}}>查找记录
-          <input id="note-search" type="search" placeholder="搜索标题或简介" aria-controls="writing-grid" maxlength="100" autocomplete="off" />
+        <label class="notes-search" {{SEARCH_VISIBILITY}}>{{S_SEARCH_LABEL}}
+          <input id="note-search" type="search" placeholder="{{S_SEARCH_PLACEHOLDER}}" aria-controls="writing-grid" maxlength="100" autocomplete="off" />
         </label>
-        <div class="notes-filter" role="group" aria-label="按主题浏览记录" data-note-filters hidden>
-          <button type="button" data-note-filter="all" aria-pressed="true">全部</button>
-          <button type="button" data-note-filter="research" aria-pressed="false">科研</button>
-          <button type="button" data-note-filter="making" aria-pressed="false">AI 与创造</button>
-          <button type="button" data-note-filter="life" aria-pressed="false">成长与生活</button>
+        <div class="notes-filter" role="group" aria-label="{{S_FILTER_ARIA}}" data-note-filters hidden>
+          <button type="button" data-note-filter="all" aria-pressed="true">{{S_FILTER_ALL}}</button>
+          <button type="button" data-note-filter="research" aria-pressed="false">{{S_FILTER_RESEARCH}}</button>
+          <button type="button" data-note-filter="making" aria-pressed="false">{{S_FILTER_MAKING}}</button>
+          <button type="button" data-note-filter="life" aria-pressed="false">{{S_FILTER_LIFE}}</button>
         </div>
       </div>
     </header>
 
     <div class="writing__grid" id="writing-grid" {{WRITING_GRID_STATE}}>{{WRITING}}</div>
-    <p class="notes-empty" data-note-empty hidden>没有找到相关记录，换个关键词试试。</p>
+    <p class="notes-empty" data-note-empty hidden>{{S_NO_RESULTS}}</p>
     <p class="writing__all placeholder-note" data-note-status role="status">{{WRITING_NOTE}}</p>
   </section>
 
@@ -196,7 +198,7 @@
   <!-- ═══════════ BUILD ═══════════ -->
   <section class="build build--personal" id="build" tabindex="-1" aria-labelledby="build-title">
     <div class="build__left" data-reveal>
-      <span class="build__kicker">研究与实践</span>
+      <span class="build__kicker">{{S_BUILD_KICKER}}</span>
       <h2 class="build__title" id="build-title">Lab</h2>
       <p class="build__sub"><span class="dot"></span>{{PROJECT_LEAD}}</p>
       <p class="build__intro">{{LAB_INTRO}}</p>
@@ -218,7 +220,7 @@
   <!-- ═══════════ CONTACT ═══════════ -->
   <section class="contact" id="contact" tabindex="-1" aria-labelledby="contact-title" data-contact-available="{{CONTACT_AVAILABLE}}">
     <div class="contact__center">
-      <div class="contact__kicker" data-reveal><span class="ln"></span>GET IN TOUCH / 联系<span class="ln"></span></div>
+      <div class="contact__kicker" data-reveal><span class="ln"></span>{{S_CONTACT_KICKER}}<span class="ln"></span></div>
       <h2 class="contact__title" id="contact-title" data-reveal>
         {{CONTACT_TITLE}}
         <svg class="contact__underline" viewBox="0 0 360 18" preserveAspectRatio="none" aria-hidden="true">
@@ -240,8 +242,8 @@
     {{PERSONAL_LINKS}}
 
     <footer class="contact__foot">
-      <span>© {{YEAR}} {{NAME}} · <a href="privacy/" class="foot-link">网站说明</a> · <a href="https://github.com/yunfanxing6/xyf-ai.com" target="_blank" rel="noopener" class="foot-link">Template by xyf</a></span>
-      <a href="#hero" class="to-top">回到顶部 <span class="arr">↑</span></a>
+      <span>© {{YEAR}} {{NAME}} · <a href="{{PRIVACY_HREF}}" class="foot-link">{{S_SITE_INFO}}</a> · <a href="https://github.com/yunfanxing6/xyf-ai.com" target="_blank" rel="noopener" class="foot-link">Template by xyf</a></span>
+      <a href="#hero" class="to-top">{{S_TO_TOP}} <span class="arr">↑</span></a>
     </footer>
   </section>
 
@@ -249,6 +251,7 @@
 
 
 
+<script>window.__JF_I18N = {{I18N_JSON}};</script>
 <script defer src="js/particles.js?v=jf-xyf-particles-01"></script>
 <script defer src="js/portrait-depth.js?v=jf-xyf-particles-01"></script>
 <script defer src="js/contact.js"></script>

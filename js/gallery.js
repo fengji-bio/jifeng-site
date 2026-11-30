@@ -2,6 +2,8 @@
 (() => {
   const gallery = document.querySelector('[data-photo-gallery]');
   if (!gallery) return;
+  const copy = (window.__JF_I18N || {}).gallery || {};
+  const fill = (template, values) => String(template || '').replace(/\{(\w+)\}/g, (match, key) => (values && key in values ? values[key] : match));
   const filters = [...gallery.querySelectorAll('[data-photo-filter]')];
   const photos = [...gallery.querySelectorAll('.gallery-photo')];
   const grid = gallery.querySelector('.photo-grid');
@@ -26,14 +28,16 @@
     });
     filters.forEach(item => item === filter ? item.setAttribute('aria-current', 'true') : item.removeAttribute('aria-current'));
     gallery.querySelector('[data-photo-view-title]').textContent = filter.dataset.viewTitle;
-    gallery.querySelector('[data-photo-view-count]').textContent = `${count} 张`;
+    gallery.querySelector('[data-photo-view-count]').textContent = fill(copy.count, { n: count });
     gallery.querySelector('[data-photo-view-description]').textContent = filter.dataset.viewDescription;
     grid.dataset.count = String(count);
     empty.hidden = count > 0;
     gallery.querySelector('[data-photo-empty-copy]').textContent = selected === 'featured'
-      ? '精选照片正在整理，可以先看看全部照片。' : '这一组照片正在整理，之后会放在这里。';
+      ? copy.pending_featured : copy.pending_collection;
     gallery.querySelector('[data-photo-reset]').hidden = photos.length === 0 || selected === 'all';
-    if (announce) status.textContent = `${filter.dataset.viewTitle}，${count ? `共 ${count} 张。` : '照片整理中。'}`;
+    if (announce) status.textContent = count
+      ? fill(copy.status, { title: filter.dataset.viewTitle, n: count })
+      : filter.dataset.viewTitle + ' · ' + copy.status_pending;
     if (updateAddress) {
       const url = new URL(location.href);
       url.searchParams.set('album', selected);
@@ -82,7 +86,7 @@
     ].filter(Boolean).join(' — ');
     viewer.querySelector('[data-viewer-original]').href = anchor.href;
     viewer.querySelector('[data-viewer-count]').textContent = `${current + 1} / ${items.length}`;
-    viewer.querySelector('[data-viewer-status]').textContent = `第 ${current + 1} 张，共 ${items.length} 张。${title}`;
+    viewer.querySelector('[data-viewer-status]').textContent = fill(copy.viewer_status, { i: current + 1, n: items.length, title });
     prev.disabled = current === 0;
     next.disabled = current === items.length - 1;
     prev.hidden = next.hidden = items.length < 2;

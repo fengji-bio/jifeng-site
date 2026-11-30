@@ -7,7 +7,9 @@ Thumbs.db
 CON
 # 构建产物（CI 每次重新生成）
 /index.html
+/en/
 /privacy/
+/en/privacy/
 /assets/favicon.svg
 # 本地私有文档与工作台（不进公开仓库）
 /.impeccable/

@@ -199,13 +199,31 @@ def configured_images(data, include_drafts=False):
     ]
 
 
-def load_content():
+def load_strings():
+    path = ROOT / "data/strings.json"
     try:
-        data = json.loads((ROOT / "data/content.json").read_text(encoding="utf-8-sig"))
+        strings = json.loads(path.read_text(encoding="utf-8-sig"))
     except json.JSONDecodeError as error:
-        raise ContentError(f"data/content.json 第 {error.lineno} 行、第 {error.colno} 列：{error.msg}") from None
+        raise ContentError(f"data/strings.json 第 {error.lineno} 行、第 {error.colno} 列：{error.msg}") from None
     except UnicodeDecodeError:
-        raise ContentError("data/content.json：请将文件保存为 UTF-8 编码。") from None
+        raise ContentError("data/strings.json：请将文件保存为 UTF-8 编码。") from None
+    for lang in ("zh", "en"):
+        if lang not in strings or not isinstance(strings[lang], dict):
+            raise ContentError(f"data/strings.json：缺少 {lang} 文案。")
+        for section in ("ui", "build", "gallery", "js", "meta", "privacy"):
+            if not isinstance(strings[lang].get(section), dict):
+                raise ContentError(f"data/strings.json：{lang} 缺少 {section} 小节。")
+    return strings
+
+
+def load_content(lang="zh"):
+    filename = "content.en.json" if lang == "en" else "content.json"
+    try:
+        data = json.loads((ROOT / "data" / filename).read_text(encoding="utf-8-sig"))
+    except json.JSONDecodeError as error:
+        raise ContentError(f"data/{filename} 第 {error.lineno} 行、第 {error.colno} 列：{error.msg}") from None
+    except UnicodeDecodeError:
+        raise ContentError(f"data/{filename}：请将文件保存为 UTF-8 编码。") from None
     validate(data, SCHEMA)
     for key in ("name", "monogram", "description"):
         if not data[key].strip():
