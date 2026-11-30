@@ -15,6 +15,7 @@ from gallery import render_gallery
 
 PUBLIC_FILES = (
     "index.html", "privacy/index.html", "en/index.html", "en/privacy/index.html", "LICENSE",
+    "404.html", "robots.txt", "sitemap.xml",
     "css/tokens.css", "css/base.css", "css/sections.css", "css/work-split.css",
     "css/post.css", "css/personal.css", "css/identity.css", "css/gallery.css", "js/gallery.js", "js/particles.js", "js/portrait-depth.js", "js/contact.js", "js/build.js", "js/main.js",
     "assets/favicon.svg",
@@ -115,10 +116,13 @@ def public_copy(value, fallback=""):
 
 def metadata(data, strings=None, lang="zh"):
     copy = ((strings or {}).get(lang) or {}).get("meta") or {}
+    alternate = ((strings or {}).get("en" if lang == "zh" else "zh") or {}).get("meta") or {}
     title = data["name"] + copy.get("title_suffix", " — Personal Website")
     tags = [
         '<meta property="og:type" content="website" />',
         '<meta property="og:locale" content="' + text(copy.get("og_locale", "zh_CN")) + '" />',
+        '<meta property="og:locale:alternate" content="' + text(alternate.get("og_locale", "en_US")) + '" />',
+        '<meta name="color-scheme" content="light" />',
         '<meta property="og:title" content="' + text(title) + '" />',
         '<meta property="og:description" content="' + text(data["description"]) + '" />',
         '<meta property="og:site_name" content="' + text(data["name"]) + '" />',
@@ -427,6 +431,50 @@ def render_locale(data, strings, lang):
     return pages
 
 
+def render_not_found(data, strings):
+    zh = strings["zh"]["build"]
+    en = strings["en"]["build"]
+    values = {
+        "TITLE": text("404 · " + data["name"]),
+        "NAME": text(data["name"]),
+        "HOME": text(data["site"]["url"] or "/"),
+        "S404_TITLE": text(zh["not_found_title"]),
+        "S404_BODY": text(zh["not_found_body"]),
+        "S404_TITLE_EN": text(en["not_found_title"]),
+        "S404_BODY_EN": text(en["not_found_body"]),
+        "S404_CTA": text(zh["not_found_cta"] + " / " + en["not_found_cta"]),
+    }
+    return compile_template("404.html", values)
+
+
+def render_robots(data):
+    lines = ["User-agent: *", "Allow: /", ""]
+    if data["site"]["url"]:
+        lines.append("Sitemap: " + urljoin(data["site"]["url"], "sitemap.xml"))
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def render_sitemap(data):
+    base = data["site"]["url"]
+    header = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+              ' xmlns:xhtml="http://www.w3.org/1999/xhtml">')
+    if not base:
+        return header + "\n</urlset>\n"
+    groups = (
+        ((base, "zh-CN"), (urljoin(base, "en/"), "en")),
+        ((urljoin(base, "privacy/"), "zh-CN"), (urljoin(base, "en/privacy/"), "en")),
+    )
+    entries = []
+    for group, priority in zip(groups, (("1.0", "0.9"), ("0.3", "0.3"))):
+        for position, (loc, _) in enumerate(group):
+            alternates = "".join('<xhtml:link rel="alternate" hreflang="' + lang + '" href="'
+                                 + html.escape(href) + '"/>' for href, lang in group)
+            entries.append('  <url><loc>' + html.escape(loc) + '</loc>' + alternates
+                           + '<changefreq>monthly</changefreq><priority>' + priority[position] + '</priority></url>')
+    return header + "\n" + "\n".join(entries) + "\n</urlset>\n"
+
+
 def render():
     strings = load_strings()
     data = load_content()
@@ -435,6 +483,9 @@ def render():
     pages = {}
     pages.update(render_locale(data, strings, "zh"))
     pages.update(render_locale(english, strings, "en"))
+    pages["404.html"] = render_not_found(data, strings)
+    pages["robots.txt"] = render_robots(data)
+    pages["sitemap.xml"] = render_sitemap(data)
     # All content and every template are validated before overwriting any page.
     for destination, document in pages.items():
         write_atomic(ROOT / destination, document)

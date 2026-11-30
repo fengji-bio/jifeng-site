@@ -12,7 +12,7 @@ from content import ROOT, ContentError, asset_path, configured_images
 SOURCE_FILES = (
     "build.py", "gallery.py", "content.py", "preview.py", "package.py", "package.json", ".gitignore",
     "README.md", "data/content.json", "data/content.en.json", "data/strings.json", "templates/index.html",
-    "templates/privacy.html", "templates/favicon.svg",
+    "templates/privacy.html", "templates/404.html", "templates/favicon.svg",
     "templates/icons.json", "tests/test_publication.py",
 )
 

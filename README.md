@@ -15,6 +15,18 @@ python -m unittest discover -s tests     # 运行发布约束测试
 
 构建会先渲染中英两套页面，全部成功才写盘；任何一处内容校验失败都不会覆盖线上产物。
 
+生成的页面：
+
+| 文件 | 说明 |
+| - | - |
+| `index.html` / `en/index.html` | 中文 / 英文首页（经历与荣誉在 About 区块底部横带） |
+| `privacy/index.html` / `en/privacy/index.html` | 隐私说明页 |
+| `404.html` | 找不到页面时显示，自包含样式，不依赖外部 CSS |
+| `robots.txt` | 允许抓取，并指向 sitemap（站点地址取自 `site.url`） |
+| `sitemap.xml` | 四个页面，每条带中英 `hreflang` 互指 |
+
+`site.url` 为空时不输出 canonical、不写 sitemap 地址，页面标 `noindex`；填好地址重新构建才会被收录。
+
 ## 双语结构
 
 - `data/content.json` —— 中文内容；`data/content.en.json` —— 英文内容，两者结构必须一一对应

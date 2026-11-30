@@ -128,6 +128,38 @@ class PublicationTests(unittest.TestCase):
             with self.assertRaisesRegex(content.ContentError, "公开文章需要标题"):
                 content.load_content()
 
+    def test_journey_and_honours_appear_once_published(self):
+        self.data["journey"] = [{"published": True, "when": "2022.09", "title": "本科起点", "detail": "食品科学与工程"}]
+        self.data["achievements"] = [{"published": True, "when": "2025", "title": "金晔杯二等奖", "issuer": "金晔杯",
+                                      "summary": "植物基益生菌酸奶", "category": "竞赛", "image": "", "imageAlt": "",
+                                      "redacted": False}]
+        page = rendered(self.data)["index.html"]
+        self.assertIn("journey__list", page)
+        self.assertIn("本科起点", page)
+        self.assertIn("achievements__list", page)
+        self.assertIn("金晔杯二等奖", page)
+        self.assertIn("植物基益生菌酸奶", page)
+
+    def test_not_found_page_robots_and_sitemap_follow_the_site_address(self):
+        self.data["site"]["url"] = "https://example.github.io/site/"
+        pages = rendered(self.data)
+        not_found = pages["404.html"]
+        self.assertIn('href="https://example.github.io/site/"', not_found)
+        self.assertIn("This page has moved on.", not_found)
+        self.assertIn("<style", not_found)
+        self.assertNotIn('<link rel="stylesheet"', not_found)
+        self.assertIn("Sitemap: https://example.github.io/site/sitemap.xml", pages["robots.txt"])
+        sitemap = pages["sitemap.xml"]
+        self.assertIn("<loc>https://example.github.io/site/</loc>", sitemap)
+        self.assertIn("<loc>https://example.github.io/site/en/privacy/</loc>", sitemap)
+        self.assertIn('hreflang="zh-CN"', sitemap)
+        self.assertEqual(sitemap.count("<url>"), 4)
+
+    def test_head_announces_the_other_language(self):
+        strings = content.load_strings()
+        self.assertIn('content="en_US"', build.metadata(self.data, strings, "zh"))
+        self.assertIn('content="zh_CN"', build.metadata(self.data, strings, "en"))
+
 
 if __name__ == "__main__":
     unittest.main()

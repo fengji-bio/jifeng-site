@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{TITLE}}</title>
+    <meta name="description" content="{{S404_BODY}}" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#F4EFE6" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="{{HOME}}assets/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --paper: #f4efe6;
+        --ink: #1a1714;
+        --line: #c9c0b2;
+        --muted: #665e56;
+        --accent-text: #265f99;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0; min-height: 100vh; display: flex; align-items: center;
+        background: var(--paper); color: var(--ink);
+        font-family: "Noto Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+      }
+      .wrap { width: min(660px, 100% - 48px); margin: 0 auto; padding: 72px 0; }
+      .kicker {
+        margin: 0 0 26px; color: var(--muted);
+        font: 400 11px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        letter-spacing: .28em; text-transform: uppercase;
+      }
+      .numeral {
+        margin: 0 0 24px; font-family: Georgia, "Times New Roman", serif; font-weight: 500;
+        font-size: clamp(88px, 17vw, 164px); line-height: .82; letter-spacing: -.03em;
+      }
+      .rule { height: 1px; background: var(--line); margin: 0 0 30px; }
+      h1 {
+        margin: 0 0 16px; font-size: clamp(23px, 3.2vw, 32px); font-weight: 600; line-height: 1.35;
+      }
+      p {
+        margin: 0 0 10px; max-width: 44em; color: var(--muted);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        font-size: 14px; line-height: 1.9;
+      }
+      p.en { color: var(--muted); opacity: .82; }
+      a.home {
+        display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 26px;
+        padding: 0 24px; border: 1px solid var(--ink); color: var(--ink); text-decoration: none;
+        font-family: "Noto Sans SC", system-ui, sans-serif; font-size: 13px; letter-spacing: .08em;
+        transition: color .3s, background .3s, border-color .3s;
+      }
+      a.home:hover, a.home:focus-visible { background: var(--ink); color: var(--paper); }
+      a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+      @media (max-width: 600px) { .wrap { padding: 48px 0; } }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <p class="kicker">404 · Not found</p>
+      <p class="numeral" aria-hidden="true">404</p>
+      <div class="rule"></div>
+      <h1>{{S404_TITLE}}</h1>
+      <p>{{S404_BODY}}</p>
+      <p class="en" lang="en">{{S404_TITLE_EN}} {{S404_BODY_EN}}</p>
+      <a class="home" href="{{HOME}}">{{S404_CTA}} <span aria-hidden="true">→</span></a>
+    </main>
+  </body>
+</html>
