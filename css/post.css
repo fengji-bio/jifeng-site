@@ -20,6 +20,10 @@
   display:inline-flex;align-items:center;min-height:44px;
 }
 .post-nav__lang:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px;}
+@media (max-width:480px){
+  .post-nav__links{gap:12px;}
+  .post-nav__back,.post-nav__lang{font-size:12px;letter-spacing:.06em;}
+}
 
 /* ───── 浏览器风格路径标签（方法一 / 方法二） ───── */
 .path-tabs{
