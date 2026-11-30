@@ -1,5 +1,6 @@
 """Render the Ji Feng content into the retained XYF HTML template."""
 
+import hashlib
 import html
 import json
 import os
@@ -226,6 +227,29 @@ def rebase(document, prefix):
     return RELATIVE_URL.sub(swap, document)
 
 
+LOCAL_ASSET = re.compile(r'\b((?:href|src)=")((?:\.\./)*)((?:css|js)/[^"?#]+)(\?[^"]*)?"')
+
+
+def asset_digest(relative):
+    """Short content hash so a republished stylesheet is not served from cache."""
+    path = ROOT / relative
+    if not path.is_file():
+        return ""
+    return hashlib.sha1(path.read_bytes()).hexdigest()[:8]
+
+
+def fingerprint(document):
+    """Version every local css/js reference with the hash of the file it points at."""
+    def stamp(match):
+        head, prefix, relative = match.group(1), match.group(2), match.group(3)
+        digest = asset_digest(relative)
+        if not digest:
+            return match.group(0)
+        return head + prefix + relative + "?v=" + digest + '"'
+
+    return LOCAL_ASSET.sub(stamp, document)
+
+
 def render_locale(data, strings, lang):
     copy = strings[lang]
     ui = copy["ui"]
@@ -421,11 +445,11 @@ def render_locale(data, strings, lang):
 
     pages = {}
     document = compile_template("index.html", replacements)
-    pages[locale["index"]] = rebase(document, locale.get("base", ""))
+    pages[locale["index"]] = fingerprint(rebase(document, locale.get("base", "")))
     privacy_replacements = dict(replacements, BASE=locale["privacy_base"], HOME_HREF=locale["privacy_home"],
                                PRIVACY_LANG_HREF=text(locale["privacy_lang_href"]),
                                PRIVACY_LANG_HREFLANG=text(locale["privacy_lang_hreflang"]))
-    pages[locale["privacy"]] = compile_template("privacy.html", privacy_replacements)
+    pages[locale["privacy"]] = fingerprint(compile_template("privacy.html", privacy_replacements))
     if locale["favicon"]:
         pages[locale["favicon"]] = compile_template("favicon.svg", replacements)
     return pages

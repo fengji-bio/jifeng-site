@@ -27,6 +27,8 @@ python -m unittest discover -s tests     # 运行发布约束测试
 
 `site.url` 为空时不输出 canonical、不写 sitemap 地址，页面标 `noindex`；填好地址重新构建才会被收录。
 
+所有 `css/…`、`js/…` 引用在构建时会自动附加内容哈希（`?v=8 位十六进制`）：文件内容变了，地址就变，访客不会用到缓存里的旧样式；不需要手工维护版本号。
+
 ## 双语结构
 
 - `data/content.json` —— 中文内容；`data/content.en.json` —— 英文内容，两者结构必须一一对应

@@ -68,7 +68,7 @@ class PublicationTests(unittest.TestCase):
         english = pages["en/index.html"]
         self.assertIn('<html lang="en">', english)
         self.assertIn('href="../assets/favicon.svg"', english)
-        self.assertIn('src="../js/main.js"', english)
+        self.assertRegex(english, r'src="\.\./js/main\.js\?v=[0-9a-f]{8}"')
         self.assertNotIn("{{", english + pages["en/privacy/index.html"])
         self.assertIn('lang="zh-CN"', english)
 
