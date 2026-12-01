@@ -11,6 +11,8 @@ CON
 /privacy/
 /en/privacy/
 /assets/favicon.svg
+# 字体重裁剪的临时文件
+/.fontwork/
 # 本地私有文档与工作台（不进公开仓库）
 /.impeccable/
 /studio.py

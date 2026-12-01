@@ -29,6 +29,21 @@ python -m unittest discover -s tests     # 运行发布约束测试
 
 所有 `css/…`、`js/…` 引用在构建时会自动附加内容哈希（`?v=8 位十六进制`）：文件内容变了，地址就变，访客不会用到缓存里的旧样式；不需要手工维护版本号。
 
+## 自托管字体
+
+站点不依赖 Google Fonts：`css/fonts.css` 用本地 `@font-face` 声明，字体文件在 `assets/fonts/`。
+
+- **Playfair Display、Inter** —— 使用 @fontsource 的 Latin 子集（每个字重约 22–24 KB）。
+- **Noto Serif SC、Noto Sans SC** —— 从 Google Fonts 的分片文件合并后，按站点实际用到的约 720 个字符用 `fonttools` 裁成子集（每个字重约 100–135 KB），避免整包中文字体数 MB 的下载。
+
+新增内容若用到子集之外的字符，会回落到系统字体（显示正常，只是字形略变）。要重新裁子集：
+
+```bash
+python tools/subset_fonts.py   # 需要 fonttools：pip install fonttools
+```
+
+字符集取自构建产物与 `data/` 里的全部文本，加了新内容后先 `python build.py` 再运行即可。
+
 ## 双语结构
 
 - `data/content.json` —— 中文内容；`data/content.en.json` —— 英文内容，两者结构必须一一对应
@@ -45,7 +60,8 @@ python -m unittest discover -s tests     # 运行发布约束测试
 - `data/strings.json` —— 中英界面文案
 - `templates/` —— 页面模板与 favicon 源文件
 - `css/` `js/` —— 手写样式与脚本（构建时原样进入产物）
-- `assets/` —— 图片素材
+- `assets/` —— 图片素材与自托管字体（`assets/fonts/`）
+- `tools/subset_fonts.py` —— 按站点用字重新裁剪中文字体子集
 - `.github/workflows/deploy.yml` —— GitHub Actions：测试 → 构建 → 发布到 GitHub Pages
 
 ## 测试
