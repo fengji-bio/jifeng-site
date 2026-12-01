@@ -17,9 +17,13 @@ from gallery import render_gallery
 PUBLIC_FILES = (
     "index.html", "privacy/index.html", "en/index.html", "en/privacy/index.html", "LICENSE",
     "404.html", "robots.txt", "sitemap.xml",
-    "css/tokens.css", "css/base.css", "css/sections.css", "css/work-split.css",
+    "css/fonts.css", "css/tokens.css", "css/base.css", "css/sections.css", "css/work-split.css",
     "css/post.css", "css/personal.css", "css/identity.css", "css/gallery.css", "js/gallery.js", "js/particles.js", "js/portrait-depth.js", "js/contact.js", "js/build.js", "js/main.js",
     "assets/favicon.svg",
+    "assets/fonts/playfair-display-400.woff2", "assets/fonts/playfair-display-500.woff2", "assets/fonts/playfair-display-600.woff2", "assets/fonts/playfair-display-700.woff2",
+    "assets/fonts/inter-200.woff2", "assets/fonts/inter-300.woff2", "assets/fonts/inter-400.woff2", "assets/fonts/inter-500.woff2", "assets/fonts/inter-600.woff2",
+    "assets/fonts/noto-serif-sc-500.woff2", "assets/fonts/noto-serif-sc-600.woff2", "assets/fonts/noto-serif-sc-700.woff2",
+    "assets/fonts/noto-sans-sc-300.woff2", "assets/fonts/noto-sans-sc-400.woff2", "assets/fonts/noto-sans-sc-500.woff2", "assets/fonts/noto-sans-sc-700.woff2",
 )
 LOCALES = {
     "zh": {
