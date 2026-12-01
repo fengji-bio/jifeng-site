@@ -112,5 +112,15 @@
   image.setAttribute('aria-hidden', 'true');
   if (views) views.hidden = false;
   sync();
-  if (figure.dataset.defaultView === 'cutout') loadCutout();
+  if (figure.dataset.defaultView === 'cutout') {
+    let saveData = false;
+    try { saveData = !!(navigator.connection && navigator.connection.saveData); } catch (_) { /* Best effort. */ }
+    if (saveData) {
+      // Data Saver: keep the static photo instead of downloading the particle source.
+    } else if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => loadCutout(), { timeout: 3000 });
+    } else {
+      window.addEventListener('load', () => loadCutout(), { once: true });
+    }
+  }
 })();

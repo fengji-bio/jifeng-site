@@ -300,7 +300,7 @@ def render_locale(data, strings, lang):
         '<picture><source ' + source_attribute + '="' + image(portrait["heroImage"]) + '" type="'
         + IMAGE_MIME_TYPES[(ROOT / asset_path(portrait["heroImage"])).suffix.lower()] + '" />'
         '<img ' + image_attribute + '="' + image(portrait["heroFallback"].strip() or portrait["heroImage"])
-        + '" alt="' + text(portrait["alt"]) + '" class="portrait__img" width="1024" height="1536" decoding="async" /></picture>'
+        + '" alt="' + text(portrait["alt"]) + '" class="portrait__img" width="640" height="960" decoding="async" /></picture>'
     )
     replacements.update({
         "PORTRAIT_KIND": text(portrait["kind"]),
